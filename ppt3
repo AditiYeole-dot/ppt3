@@ -1,0 +1,232 @@
+<html>
+<head>
+<title>Skyline Properties</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--card:#141414;--inp:#1a1a1a;--gold:#c5a059;--t1:#f4f4f4;--t2:#a1a1a1;--t3:#6b6b6b;--bd:#2a2a2a;--r:16px;--rs:10px;--tr:.3s ease}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.6}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;display:flex;align-items:center;padding:0 24px;background:rgba(10,10,10,.85);backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:var(--tr)}
+nav.scrolled{border-bottom-color:var(--bd)}
+.inner{max-width:1100px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:1rem;font-weight:600;letter-spacing:.12em;color:var(--gold);text-decoration:none}
+.links{display:flex;list-style:none;gap:4px}
+.links a{color:var(--t2);text-decoration:none;font-size:.85rem;padding:7px 16px;border-radius:999px;transition:var(--tr)}
+.links a:hover,.links a.on{color:var(--t1);background:rgba(255,255,255,.05)}
+.links a.on{color:var(--gold)}
+
+.hero{padding:130px 24px 30px;max-width:1100px;margin:0 auto;text-align:center}
+.hero h1{font-family:'Newsreader',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:400;line-height:1.15;margin-bottom:12px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{color:var(--t2);font-size:.95rem;max-width:480px;margin:0 auto}
+
+.wrap{max-width:1100px;margin:0 auto;padding:30px 24px 80px;display:grid;grid-template-columns:260px 1fr;gap:28px}
+.side{position:sticky;top:90px;height:fit-content}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:22px}
+.panel h5{font-size:.85rem;font-weight:500;margin-bottom:18px;color:var(--gold)}
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:.72rem;color:var(--gold);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+.sel{width:100%;padding:9px 12px;background:var(--inp);border:1px solid var(--bd);border-radius:var(--rs);color:var(--t1);font-family:inherit;font-size:.84rem;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236b6b6b' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;transition:var(--tr)}
+.sel:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,160,89,.1)}
+.sel option{background:var(--inp)}
+.btn{width:100%;padding:11px;background:var(--gold);color:#000;font-family:inherit;font-size:.85rem;font-weight:600;border:none;border-radius:var(--rs);cursor:pointer;transition:var(--tr);margin-top:4px}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;transition:var(--tr);cursor:pointer}
+.card:hover{transform:translateY(-6px);border-color:rgba(197,160,89,.3);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.img{position:relative;height:200px;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .img img{transform:scale(1.06)}
+.img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),transparent 50%)}
+.tag{position:absolute;top:12px;left:12px;padding:4px 10px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border-radius:999px;font-size:.68rem;color:var(--t1);text-transform:uppercase;letter-spacing:.04em}
+.body{padding:18px}
+.loc{font-size:.73rem;color:var(--t3);margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.loc svg{width:12px;height:12px;stroke:var(--t3);fill:none;stroke-width:2}
+.body h3{font-size:1rem;font-weight:500;margin-bottom:10px;transition:var(--tr)}
+.card:hover .body h3{color:var(--gold)}
+.info{display:flex;gap:14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--bd);font-size:.75rem;color:var(--t2)}
+.foot{display:flex;align-items:center;justify-content:space-between}
+.price{font-size:1.1rem;font-weight:600;color:var(--gold);font-family:'Newsreader',serif}
+.price span{font-size:.73rem;font-weight:400;color:var(--t3);font-family:'Inter',sans-serif}
+.det{padding:7px 16px;background:rgba(197,160,89,.1);border:1px solid rgba(197,160,89,.2);color:var(--gold);font-family:inherit;font-size:.78rem;font-weight:500;border-radius:var(--rs);cursor:pointer;transition:var(--tr)}
+.det:hover{background:rgba(197,160,89,.2)}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:var(--tr)}
+.overlay.open{opacity:1;visibility:visible}
+.modal{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);max-width:520px;width:100%;max-height:85vh;overflow-y:auto;transform:translateY(16px);transition:var(--tr)}
+.overlay.open .modal{transform:translateY(0)}
+.modal img{width:100%;height:220px;object-fit:cover}
+.mc{padding:22px}
+.mc .price{font-size:1.3rem;margin-bottom:4px}
+.mc h2{font-size:1.15rem;font-weight:500;margin-bottom:6px}
+.mc .loc{margin-bottom:16px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.feat{background:var(--inp);border:1px solid var(--bd);border-radius:var(--rs);padding:12px;text-align:center}
+.feat b{display:block;font-size:.9rem;margin-bottom:2px}
+.feat small{font-size:.68rem;color:var(--t3);text-transform:uppercase}
+.mc p.desc{font-size:.84rem;color:var(--t2);line-height:1.7;margin-bottom:18px}
+.x{position:absolute;top:12px;right:12px;width:32px;height:32px;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--tr)}
+.x svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2}
+.x:hover{background:rgba(197,160,89,.2)}
+.actions{display:flex;gap:10px}
+.actions .btn{flex:1}
+.outline{flex:1;padding:11px;background:transparent;color:var(--t1);font-family:inherit;font-size:.85rem;border:1px solid var(--bd);border-radius:var(--rs);cursor:pointer;transition:var(--tr)}
+.outline:hover{border-color:var(--t3)}
+
+.toast-c{position:fixed;bottom:20px;right:20px;z-index:300}
+.toast{padding:12px 16px;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);font-size:.82rem;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:slide .4s ease-out}
+.toast.out{animation:slideOut .3s ease-in forwards}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideOut{to{opacity:0;transform:translateX(30px)}}
+
+footer{border-top:1px solid var(--bd);padding:24px;text-align:center;font-size:.75rem;color:var(--t3)}
+footer a{color:var(--gold);text-decoration:none}
+
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:768px){
+  .wrap{grid-template-columns:1fr;padding:20px 16px 60px}
+  .side{position:static;order:-1}
+  .grid{grid-template-columns:1fr}
+  .features{gap:6px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="inner">
+    <a class="brand" href="#">SKYLINE PROPERTIES</a>
+    <ul class="links">
+      <li><a href="#" class="on">Home</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Find Your <em>Dream Home</em></h1>
+  <p>Curated luxury properties across prime locations. Explore villas, apartments and flats tailored to your lifestyle.</p>
+</section>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="panel">
+      <h5>Search Filters</h5>
+      <div class="fg">
+        <label class="fl">Price Range</label>
+        <select class="sel" id="fPrice">
+          <option value="any">Any Price</option>
+          <option value="b50">Below ₹50 Lakhs</option>
+          <option value="50-1">₹50L – ₹1 Crore</option>
+          <option value="a1">Above ₹1 Crore</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="fl">BHK Configuration</label>
+        <select class="sel" id="fBhk">
+          <option value="any">Any</option>
+          <option value="1">1 BHK</option>
+          <option value="2">2 BHK</option>
+          <option value="4">4+ BHK</option>
+        </select>
+      </div>
+      <button class="btn" onclick="filter()">Update Results</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeMo(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div style="position:relative">
+      <img id="mImg" src="" alt="">
+      <button></button>
+    </div>
+    <div>
+      <div></div>
+      <h2 id="mTitle"></h2>
+      <div></div>
+      <div></div>
+      <p></p>
+      <div class="actions">
+        <button class="btn" onclick="toast('Visit scheduled!')">Schedule Visit</button>
+        <button class="outline" onclick="toast('Saved!')">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-c" id="tc"></div>
+<footer>© 2025 <a href="#">Skyline Properties</a>. All rights reserved.</footer>
+
+<script>
+const D=[
+  {id:1,title:"Luxury Apartment",price:"₹75 Lakhs",pn:75,bhk:2,type:"Apartment",loc:"Bandra West, Mumbai",area:"1,200 sq ft",badge:"New Launch",img:"https://cdn.darglobal.co.uk/LES_VAGUES_BY_ELIE_SAAB_2bf617a713.jpg",desc:"A stunning 2 BHK with panoramic sea views, modular kitchen, and premium finishes in the heart of Bandra with easy access to restaurants and the coastal promenade."},
+  {id:2,title:"Skyline Villa",price:"₹1.5 Crore",pn:150,bhk:4,type:"Villa",loc:"Whitefield, Bangalore",area:"3,500 sq ft",badge:"Premium",img:"https://www.mvn.in/uploads/blog/1756198427957.webp",desc:"An expansive 4 BHK villa with private garden, home theatre, and smart home automation. Set in a gated community with clubhouse, pool, and 24/7 security."},
+  {id:3,title:"Compact Flat",price:"₹45 Lakhs",pn:45,bhk:1,type:"Flat",loc:"Thane, Mumbai",area:"650 sq ft",badge:"Affordable",img:"https://shinerugs.com/wp-content/uploads/2024/02/small-apartment-08.jpg",desc:"A well-designed 1 BHK ideal for young professionals with dedicated parking, modern fittings, and proximity to the metro station. Great investment with high rental yield."}
+];
+
+let list=[...D];
+const $=id=>document.getElementById(id);
+const pin=`<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+
+function render(arr){
+  if(!arr.length){$('grid').innerHTML='<p style="grid-column:1/-1;text-align:center;color:var(--t3);padding:60px 0">No properties match your filters.</p>';return}
+  $('grid').innerHTML=arr.map(p=>`
+    <div class="card" style="animation:fade .5s ease-out both" onclick="openMo(${p.id})">
+      <div class="img">
+        <img src="${p.img}" alt="${p.title}" loading="lazy">
+        <span class="tag">${p.badge}</span>
+      </div>
+      <div class="body">
+        <div class="loc">${pin} ${p.loc}</div>
+        <h3>${p.title}</h3>
+        <div class="info">${p.bhk} BHK · ${p.area} · ${p.type}</div>
+        <div class="foot">
+          <div class="price">${p.price} <span>onwards</span></div>
+          <button class="det" onclick="event.stopPropagation();openMo(${p.id})">Details</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filter(){
+  const pr=$('fPrice').value,bh=$('fBhk').value;
+  list=D.filter(p=>{
+    if(pr==='b50'&&p.pn>=50)return 0;
+    if(pr==='50-1'&&(p.pn<50||p.pn>=100))return 0;
+    if(pr==='a1'&&p.pn<100)return 0;
+    if(bh!=='any'){if(bh==='4'&&p.bhk<4)return 0;if(bh!=='4'&&p.bhk!==+bh)return 0}
+    return 1;
+  });
+  render(list);
+  toast(list.length+' propert'+(list.length===1?'y':'ies')+' found');
+}
+
+function openMo(id){
+  const p=D.find(x=>x.id===id);
+  $('mImg').src=p.img;$('mPrice').textContent=p.price;$('mTitle').textContent=p.title;
+  $('mLoc').innerHTML=pin+' '+p.loc;
+  $('mFeat').innerHTML=`<div class="feat"><b>${p.bhk} BHK</b><small>Bedrooms</small></div><div class="feat"><b>${p.area}</b><small>Area</small></div><div class="feat"><b>${p.type}</b><small>Type</small></div>`;
+  $('mDesc').textContent=p.desc;
+  $('overlay').classList.add('open');document.body.style.overflow='hidden';
+}
+
+function closeMo(e){if(e&&e.target!==e.currentTarget)return;$('overlay').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMo()});
+
+function toast(msg){
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;
+  $('tc').appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)},2500);
+}
+
+window.addEventListener('scroll',()=>$('nav').classList.toggle('scrolled',scrollY>20),{passive:true});
+render(D);
+</script>
+</body>
+</html>
